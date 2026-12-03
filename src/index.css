@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0e0e0e;
+  --color-charcoal: #171717;
+  --color-slate-warm: #262626;
+  --color-limestone: #ffffff;
+  --color-travertine: #f7f6f2;
+  --color-orange-primary: #ea580c;
+  --color-orange-deep: #c2410c;
+  --color-orange-bright: #ff6b1a;
+  --color-orange-soft: #fff1e6;
+  --color-ink: #111111;
+  --color-ink-secondary: #52525b;
+  --color-ink-muted: #71717a;
+  --color-hairline: #e4e2dd;
+  --color-whatsapp: #128c7e;
+  --color-whatsapp-deep: #075e54;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes splashProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-splash-progress {
+  animation: splashProgress 5s linear forwards;
+  transform-origin: left center;
+}
+
+.animate-splash-in {
+  animation: splashFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-feather-left {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.92) 5%,
+    rgba(255, 255, 255, 0.45) 12%,
+    rgba(255, 255, 255, 0) 22%
+  );
+}
+
+.hero-feather-top {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.55) 6%,
+    rgba(255, 255, 255, 0) 16%
+  );
+}
+
+.hero-feather-bottom {
+  background: linear-gradient(
+    0deg,
+    #0e0e0e 0%,
+    rgba(14, 14, 14, 0.58) 7%,
+    rgba(14, 14, 14, 0) 20%
+  );
+}

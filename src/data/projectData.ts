@@ -34,8 +34,7 @@ export interface LandmarkItem {
   name: string;
   category: string;
   distance: string;
-  x: number;
-  y: number;
+  searchQuery: string;
 }
 
 export const ASSETS = {
@@ -372,63 +371,55 @@ export const LANDMARKS: LandmarkItem[] = [
     name: "Aranyeshwar Mandir",
     category: "Heritage Landmark",
     distance: "Opposite Site · 1 min",
-    x: 56,
-    y: 44,
+    searchQuery: "Aranyeshwar Mandir, Sahakar Nagar, Pune, Maharashtra 411009",
   },
   {
     id: "taware",
     name: "Taware Bakery",
     category: "Daily Convenience",
     distance: "2 mins walk",
-    x: 42,
-    y: 52,
+    searchQuery: "Taware Bakery, Sahakar Nagar, Pune",
   },
   {
     id: "shinde",
     name: "Shinde High School",
     category: "Education",
     distance: "3 mins drive",
-    x: 24,
-    y: 38,
+    searchQuery: "Shinde High School, Sahakar Nagar, Pune",
   },
   {
     id: "gajanan",
     name: "Gajanan Maharaj Math",
     category: "Spiritual Center",
     distance: "4 mins drive",
-    x: 68,
-    y: 30,
+    searchQuery: "Gajanan Maharaj Math, Sahakar Nagar, Pune",
   },
   {
     id: "taljai",
     name: "Taljai Road & Tekdi",
     category: "Green Hills",
     distance: "5 mins drive",
-    x: 18,
-    y: 68,
+    searchQuery: "Taljai Tekdi, Sahakar Nagar, Pune",
   },
   {
     id: "citypride",
     name: "City Pride · Satara Rd",
     category: "Entertainment & Transit",
     distance: "5 mins drive",
-    x: 78,
-    y: 52,
+    searchQuery: "City Pride Satara Road, Pune",
   },
   {
     id: "bibwewadi",
     name: "Bibwewadi Junction",
     category: "Residential Hub",
     distance: "6 mins drive",
-    x: 82,
-    y: 74,
+    searchQuery: "Bibwewadi, Pune, Maharashtra",
   },
   {
     id: "katraj",
     name: "Katraj Corridor",
     category: "Highway Access",
     distance: "8 mins drive",
-    x: 62,
-    y: 84,
+    searchQuery: "Katraj, Pune, Maharashtra",
   },
 ];

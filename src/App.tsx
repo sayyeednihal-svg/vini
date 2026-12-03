@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import { SplashScreen } from "./components/SplashScreen";
 import { Navbar } from "./components/Navbar";
@@ -24,11 +24,19 @@ interface LightboxState {
 
 export default function App() {
   const [selectedUnit, setSelectedUnit] = useState<UnitKey>("2bhk");
+  const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [lightbox, setLightbox] = useState<LightboxState>({
     src: null,
     title: "",
     caption: "",
   });
+
+  useEffect(() => {
+    const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
+    window.addEventListener("gmp-quota-exceeded", handleQuotaExceeded);
+    return () =>
+      window.removeEventListener("gmp-quota-exceeded", handleQuotaExceeded);
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -54,6 +62,23 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-white text-ink">
         <SplashScreen />
+
+        {mapsQuotaExceeded && (
+          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-[70] shadow-sm">
+            <span>
+              Google Maps Platform quota reached. If you are the app owner, visit{" "}
+              <a
+                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline font-semibold text-amber-950 hover:text-amber-800"
+              >
+                maps developer site
+              </a>{" "}
+              for instructions to update your account.
+            </span>
+          </div>
+        )}
 
         {/* Top Scroll Progress Line */}
         <motion.div

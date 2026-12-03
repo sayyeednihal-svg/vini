@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { MapPin, Phone, ExternalLink } from "lucide-react";
+import { Phone, ExternalLink } from "lucide-react";
 import {
   CONTACT,
   LANDMARKS,
@@ -9,6 +9,7 @@ import {
   type SpecCategory,
   buildWhatsAppUrl,
 } from "../data/projectData";
+import { LocationGoogleMap } from "./LocationGoogleMap";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -162,101 +163,15 @@ export function SpecsAndLocationSection() {
           </motion.header>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-            {/* Sharp Obsidian Architectural Schematic */}
+            {/* Interactive Google Map */}
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: EASE }}
-              className="lg:col-span-6 relative min-h-[340px] sm:min-h-[440px] bg-obsidian text-white p-6 flex flex-col justify-between overflow-hidden border border-hairline"
+              className="lg:col-span-6"
             >
-              {/* Architectural Grid Overlay */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-6 border border-white/15"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-                  backgroundSize: "32px 32px",
-                }}
-              />
-
-              {/* Top Coordinate Meta */}
-              <div className="relative z-10 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-orange-bright">
-                <span>Sahakar Nagar · Pune 411009</span>
-                <span>Plot No. 12 · CTS 2012</span>
-              </div>
-
-              {/* Interactive Landmark Pins */}
-              <div className="relative z-10 flex-1 my-4">
-                {/* Site Center Pin */}
-                <div
-                  style={{ left: "50%", top: "54%" }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.08 }}
-                    className="flex h-9 w-9 items-center justify-center bg-orange-primary text-white border border-white/40 shadow-lg"
-                  >
-                    <MapPin className="h-4 w-4" aria-hidden="true" />
-                  </motion.div>
-                  <span className="mt-1.5 bg-obsidian px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] uppercase text-orange-bright whitespace-nowrap border border-orange-primary/40">
-                    Vinayak Sadanika
-                  </span>
-                </div>
-
-                {/* Neighbouring Landmark Buttons */}
-                {LANDMARKS.map((item) => {
-                  const isSelected = item.id === activeLandmarkId;
-                  return (
-                    <motion.button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActiveLandmarkId(item.id)}
-                      style={{ left: `${item.x}%`, top: `${item.y}%` }}
-                      aria-label={`Select ${item.name} (${item.distance})`}
-                      animate={{ scale: isSelected ? 1.35 : 1 }}
-                      whileHover={{ scale: 1.25 }}
-                      transition={{ type: "spring", stiffness: 350, damping: 24 }}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-2 focus-visible:outline-orange-bright ${
-                        isSelected ? "z-20" : "z-10"
-                      }`}
-                    >
-                      <span
-                        className={`block h-3 w-3 border transition-colors ${
-                          isSelected
-                            ? "bg-orange-bright border-white"
-                            : "bg-white/75 border-obsidian/50 hover:bg-orange-bright"
-                        }`}
-                      />
-                    </motion.button>
-                  );
-                })}
-              </div>
-
-              {/* Selected Landmark Readout */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={selectedLandmark.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22 }}
-                  className="relative z-10 border-t border-white/15 pt-4 flex flex-wrap items-center justify-between gap-2"
-                >
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-orange-bright">
-                      {selectedLandmark.category}
-                    </p>
-                    <p className="font-display text-2xl font-semibold text-white">
-                      {selectedLandmark.name}
-                    </p>
-                  </div>
-                  <div className="font-mono text-xs text-orange-bright tabular-nums">
-                    {selectedLandmark.distance}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+              <LocationGoogleMap activeLandmark={selectedLandmark} />
             </motion.div>
 
             {/* Landmark Directory */}

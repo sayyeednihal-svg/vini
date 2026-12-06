@@ -228,8 +228,8 @@ export function AboutAndBuilderSection({
               </h2>
             </div>
             <p className="lg:col-span-5 text-base text-ink-secondary leading-relaxed [text-wrap:pretty]">
-              Founder of Shree Vinayak Constructions — building trusted homes
-              across Pune and Mumbai with over a decade of on-ground craftsmanship.
+              Founder of Shree Vinayak Constructions — crafting trusted boutique
+              homes in Pune with over a decade of on-ground architectural execution.
             </p>
           </motion.header>
 
@@ -299,7 +299,7 @@ export function AboutAndBuilderSection({
                 ))}
               </div>
 
-              {/* Active Markets */}
+              {/* Active Footprint */}
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -307,7 +307,7 @@ export function AboutAndBuilderSection({
                 transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
               >
                 <h3 className="font-mono text-xs tracking-[0.16em] uppercase text-orange-primary font-bold mb-4">
-                  Active Markets
+                  Active Footprint
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-hairline pt-5">
                   {BUILDER_PROFILE.cities.map((item) => (
@@ -319,36 +319,6 @@ export function AboutAndBuilderSection({
                         {item.corridor}
                       </div>
                     </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Upcoming Developments */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
-              >
-                <h3 className="font-mono text-xs tracking-[0.16em] uppercase text-orange-primary font-bold mb-4">
-                  Upcoming Developments
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {BUILDER_PROFILE.upcoming.map((proj) => (
-                    <article
-                      key={proj.title}
-                      className="pt-5 border-t border-hairline"
-                    >
-                      <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-orange-primary font-bold">
-                        {proj.tag}
-                      </p>
-                      <h4 className="mt-1.5 font-display text-2xl font-semibold text-ink leading-tight">
-                        {proj.title}
-                      </h4>
-                      <p className="mt-2 text-sm text-ink-secondary leading-relaxed">
-                        {proj.description}
-                      </p>
-                    </article>
                   ))}
                 </div>
               </motion.div>

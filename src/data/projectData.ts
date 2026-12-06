@@ -91,29 +91,15 @@ export const BUILDER_PROFILE = {
   name: "Vikas Deshmukh",
   title: "Founder · Shree Vinayak Constructions",
   intro:
-    "With an active footprint across Pune and Mumbai, Vikas leads boutique residential developments focused on structural longevity, refined material finishes, and neighbourhood-first planning.",
+    "Focused on boutique residential redevelopment in Pune, Vikas leads projects defined by structural longevity, refined material finishes, and neighbourhood-first planning.",
   stats: [
     { value: "10+", label: "Years Experience" },
     { value: "7+", label: "Projects Completed" },
-    { value: "2", label: "Cities · Pune & Mumbai" },
+    { value: "100%", label: "PMC Sanctioned" },
   ],
   cities: [
-    { city: "Pune", corridor: "Sahakar Nagar · Kothrud corridor" },
-    { city: "Mumbai", corridor: "Bandra & western suburbs" },
-  ],
-  upcoming: [
-    {
-      tag: "Upcoming · Pune",
-      title: "Nal Stop · Kothrud",
-      description:
-        "Next residential development near the Nal Stop–Kothrud belt, designed for low-density urban living in west Pune.",
-    },
-    {
-      tag: "Upcoming · Mumbai",
-      title: "Bandra, Mumbai",
-      description:
-        "Upcoming boutique residential project in Bandra, extending Shree Vinayak Constructions’ footprint into Mumbai’s premier neighbourhood.",
-    },
+    { city: "Pune", corridor: "Sahakar Nagar · South Pune" },
+    { city: "Boutique Scale", corridor: "Low-density residential redevelopment" },
   ],
 } as const;
 
